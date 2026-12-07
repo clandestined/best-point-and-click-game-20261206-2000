@@ -170,7 +170,7 @@ export function paintBram(ctx, state) {
 export function paintChest(ctx, state) {
   const open = state.chestOpened;
   ctx.save();
-  ctx.translate(642, 648);
+  ctx.translate(642, GROUND_Y);
 
   // shadow
   ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';

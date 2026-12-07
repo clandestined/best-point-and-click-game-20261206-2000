@@ -93,11 +93,6 @@ export function paintInventory(ctx, state) {
   ctx.fillRect(0, INVENTORY.y - 6, 1280, INVENTORY.height + 12);
   ctx.fillStyle = 'rgba(255, 220, 130, 0.25)';
   ctx.fillRect(0, INVENTORY.y - 6, 1280, 2);
-  // label
-  ctx.font = '600 12px Georgia, serif';
-  ctx.fillStyle = '#9a94a8';
-  ctx.textAlign = 'left';
-  ctx.fillText('CARRYING', 24, INVENTORY.y - 12 + 2);
 
   state.inventory.forEach((item, i) => {
     const r = slotRect(i);
@@ -109,11 +104,11 @@ export function paintInventory(ctx, state) {
     ctx.strokeStyle = selected ? '#ffd97a' : 'rgba(255, 255, 255, 0.25)';
     ctx.lineWidth = selected ? 2 : 1;
     ctx.stroke();
-    paintItemIcon(ctx, item.id, r.x + 22, r.y + r.h / 2);
-    ctx.font = '600 13px Georgia, serif';
+    paintItemIcon(ctx, item.id, r.x + 20, r.y + r.h / 2);
+    ctx.font = '600 12px Georgia, serif';
     ctx.fillStyle = selected ? '#ffe9a8' : '#e8e4da';
     ctx.textAlign = 'left';
-    ctx.fillText(item.name, r.x + 40, r.y + r.h / 2 + 5);
+    ctx.fillText(item.name, r.x + 36, r.y + r.h / 2 + 4);
   });
 
   // hint, right side: what to do next, in the story's own words

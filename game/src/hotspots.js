@@ -53,10 +53,11 @@ export function paintHotspotMarkers(ctx, state) {
     ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
-    // name tag below the hotspot
+    // name tag ABOVE the hotspot: the dialogue bar covers the ground
+    // below it, so a tag underneath would be hidden in the cover shot.
     const label = h.label;
     const tw = ctx.measureText(label).width;
-    const ty = cy + r + 16;
+    const ty = cy - r - 8;
     ctx.fillStyle = 'rgba(20, 20, 34, 0.78)';
     ctx.beginPath();
     ctx.roundRect(cx - tw / 2 - 8, ty - 11, tw + 16, 20, 5);

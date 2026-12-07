@@ -25,7 +25,7 @@ export function applyShot(state, name, now) {
     state.dialogue.sticky = true;
     // Hover Bram, so the cursor's verb label shows in the frame.
     state.mouse.x = 344;
-    state.mouse.y = 560;
+    state.mouse.y = 500;
     state.hover = { type: 'hotspot', id: 'bram', label: 'Talk to' };
     return;
   }
@@ -33,8 +33,8 @@ export function applyShot(state, name, now) {
   if (name === 'chest') {
     // Mid-puzzle: Bram's lantern lit, the chest open, the oil can in
     // the strip — three objects now, the story visibly advanced.
-    state.mara.x = 640;
-    state.mara.facing = -1;
+    state.mara.x = 560;
+    state.mara.facing = 1;
     state.talkedToBram = true;
     state.lanternLit = true;
     state.chestOpened = true;
@@ -61,7 +61,7 @@ export function applyShot(state, name, now) {
     state.dialogue.shown = line.text.length;
     state.dialogue.sticky = true;
     state.mouse.x = 344;
-    state.mouse.y = 560;
+    state.mouse.y = 500;
     state.hover = { type: 'hotspot', id: 'bram', label: 'Talk to' };
     return;
   }

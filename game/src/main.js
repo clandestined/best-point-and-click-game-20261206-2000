@@ -20,6 +20,11 @@ const status = document.getElementById('status');
 
 const state = freshState();
 
+// A handle for play-testing (and for the maker, not the player):
+// window.__game exposes the live state so a test page can click
+// through the whole puzzle chain and read the flags back.
+window.__game = { state };
+
 // A shot preset (?shot=cover|chest|dialogue|ending) freezes the clock
 // and sets the story flags, so screenshots are deterministic renders.
 const params = new URLSearchParams(location.search);
@@ -160,7 +165,7 @@ function paintEndingCard(ctx, state) {
   wrapTextCentered(ctx, ENDING.text, CANVAS_W / 2, y + 84, w - 60, 24);
   ctx.font = '600 13px Georgia, serif';
   ctx.fillStyle = '#9a94a8';
-  ctx.fillText('Click anywhere to play again', CANVAS_W / 2, y + h - 16);
+  ctx.fillText('Click the card to play again — or click away to walk the lit cliff', CANVAS_W / 2, y + h - 16);
   ctx.restore();
 }
 

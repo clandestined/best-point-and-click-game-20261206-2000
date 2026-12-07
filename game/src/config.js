@@ -8,7 +8,10 @@ export const CANVAS_W = 1280;
 export const CANVAS_H = 720;
 
 // Where the characters' feet stand, and how fast Mara walks there.
-export const GROUND_Y = 648;
+// The feet sit ABOVE the dialogue bar, so no character is ever hidden
+// behind it: the scene is sky (0-360), sea (360-460) and cliff top
+// (460-560), then the dialogue bar and the inventory strip.
+export const GROUND_Y = 540;
 export const WALK_SPEED = 300; // px per second
 
 // The palette: one dusk, warm lamp-light against cold indigo sea.
@@ -33,9 +36,9 @@ export const PALETTE = {
 // the mouse can find, plus the x Mara walks to before she uses it.
 export const HOTSPOTS = {
   lamp: { kind: 'circle', x: 1072, y: 178, r: 62, walkTo: 960, label: 'The Lamp' },
-  bram: { kind: 'box', x: 296, y: 470, w: 96, h: 178, walkTo: 428, label: 'Old Bram' },
-  chest: { kind: 'box', x: 588, y: 586, w: 108, h: 62, walkTo: 640, label: 'The Sea Chest' },
-  ship: { kind: 'box', x: 120, y: 428, w: 170, h: 44, walkTo: 300, label: 'The Gull' },
+  bram: { kind: 'box', x: 296, y: 420, w: 96, h: 120, walkTo: 428, label: 'Old Bram' },
+  chest: { kind: 'box', x: 588, y: 486, w: 108, h: 54, walkTo: 640, label: 'The Sea Chest' },
+  ship: { kind: 'box', x: 660, y: 392, w: 170, h: 48, walkTo: 700, label: 'The Gull' },
 };
 
 // Verbs the cursor offers. "Look" is always safe; "Use" needs an item.
@@ -50,7 +53,7 @@ export const VERBS = {
 export const INVENTORY = {
   y: 664,
   height: 48,
-  slotW: 96,
+  slotW: 124,
   slotH: 40,
   startX: 24,
   gap: 10,
@@ -59,9 +62,9 @@ export const INVENTORY = {
 // Dialogue bar layout, above the inventory strip.
 export const DIALOGUE = {
   x: 24,
-  y: 560,
+  y: 566,
   w: CANVAS_W - 48,
-  h: 92,
+  h: 86,
 };
 
 // How fast the typewriter prints, and how long a line lingers.

@@ -81,9 +81,16 @@ export function clickAt(state, x, y, now = performance.now()) {
     return;
   }
 
-  // The ending card: click anywhere to play again.
+  // The ending card: a click ON the card plays again; a click
+  // elsewhere dismisses the card, so the player can keep walking the
+  // lit cliff and hear what Bram says now that the lamp is back.
   if (state.ending) {
-    resetGame(state, now);
+    const onCard = x >= 320 && x <= 960 && y >= 180 && y <= 330;
+    if (onCard) {
+      resetGame(state, now);
+    } else {
+      state.ending = false;
+    }
     return;
   }
 

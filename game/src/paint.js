@@ -17,23 +17,23 @@ export function paintBackground(ctx, state) {
   const P = PALETTE;
 
   // --- sky: indigo at the top, amber at the horizon ---
-  const sky = ctx.createLinearGradient(0, 0, 0, 410);
+  const sky = ctx.createLinearGradient(0, 0, 0, 370);
   sky.addColorStop(0, P.skyTop);
   sky.addColorStop(0.55, P.skyMid);
   sky.addColorStop(1, P.skyHorizon);
   ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, CANVAS_W, 412);
+  ctx.fillRect(0, 0, CANVAS_W, 372);
 
   // --- the low sun, half down behind the sea ---
-  const sun = ctx.createRadialGradient(300, 392, 8, 300, 392, 130);
+  const sun = ctx.createRadialGradient(300, 342, 8, 300, 342, 130);
   sun.addColorStop(0, P.sunCore);
   sun.addColorStop(0.35, 'rgba(255, 190, 110, 0.55)');
   sun.addColorStop(1, 'rgba(255, 170, 90, 0)');
   ctx.fillStyle = sun;
-  ctx.fillRect(140, 240, 320, 180);
+  ctx.fillRect(140, 190, 320, 180);
   ctx.fillStyle = P.sunCore;
   ctx.beginPath();
-  ctx.arc(300, 392, 34, 0, Math.PI * 2);
+  ctx.arc(300, 342, 34, 0, Math.PI * 2);
   ctx.fill();
 
   // --- gulls: three small marks in the sky, the game's namesake birds ---
@@ -48,18 +48,28 @@ export function paintBackground(ctx, state) {
   }
 
   // --- sea: deep bands with a sun road and slow waves ---
-  const sea = ctx.createLinearGradient(0, 400, 0, 530);
+  const sea = ctx.createLinearGradient(0, 360, 0, 470);
   sea.addColorStop(0, P.seaLight);
   sea.addColorStop(1, P.seaDeep);
   ctx.fillStyle = sea;
-  ctx.fillRect(0, 400, CANVAS_W, 130);
-  // the sun's road on the water
-  ctx.fillStyle = 'rgba(255, 190, 110, 0.28)';
-  ctx.fillRect(240, 404, 130, 120);
+  ctx.fillRect(0, 360, CANVAS_W, 110);
+  // the sun's road on the water: a warm band, not a flat block —
+  // a pale tint over dark blue reads as grey concrete, so the band
+  // is a vertical gradient with bright dashes breaking it up.
+  const road = ctx.createLinearGradient(0, 364, 0, 464);
+  road.addColorStop(0, 'rgba(255, 196, 110, 0.55)');
+  road.addColorStop(0.6, 'rgba(255, 180, 90, 0.28)');
+  road.addColorStop(1, 'rgba(255, 180, 90, 0)');
+  ctx.fillStyle = road;
+  ctx.fillRect(240, 364, 130, 100);
+  ctx.fillStyle = 'rgba(255, 220, 150, 0.5)';
+  for (const [dx, dy, dw] of [[18, 384, 74], [34, 408, 52], [8, 430, 96], [44, 448, 40]]) {
+    ctx.fillRect(240 + dx, dy, dw, 3);
+  }
   ctx.strokeStyle = 'rgba(200, 220, 240, 0.35)';
   ctx.lineWidth = 2;
   for (let i = 0; i < 5; i++) {
-    const y = waveY(424 + i * 20, t, i * 1.7);
+    const y = waveY(382 + i * 16, t, i * 1.7);
     ctx.beginPath();
     ctx.moveTo(0, y);
     for (let x = 0; x <= CANVAS_W; x += 40) {
@@ -74,9 +84,9 @@ export function paintBackground(ctx, state) {
   // --- the cliff: the ground everything stands on ---
   ctx.fillStyle = P.cliffTop;
   ctx.beginPath();
-  ctx.moveTo(0, 520);
-  ctx.quadraticCurveTo(320, 500, 640, 522);
-  ctx.quadraticCurveTo(960, 544, CANVAS_W, 516);
+  ctx.moveTo(0, 462);
+  ctx.quadraticCurveTo(320, 444, 640, 464);
+  ctx.quadraticCurveTo(960, 484, CANVAS_W, 458);
   ctx.lineTo(CANVAS_W, CANVAS_H);
   ctx.lineTo(0, CANVAS_H);
   ctx.closePath();
@@ -89,16 +99,16 @@ export function paintBackground(ctx, state) {
   ctx.lineWidth = 2;
   for (const gx of [120, 260, 470, 760, 880, 1180]) {
     ctx.beginPath();
-    ctx.moveTo(gx, 528);
-    ctx.lineTo(gx - 5, 514);
-    ctx.moveTo(gx + 4, 528);
-    ctx.lineTo(gx + 8, 512);
+    ctx.moveTo(gx, 470);
+    ctx.lineTo(gx - 5, 456);
+    ctx.moveTo(gx + 4, 470);
+    ctx.lineTo(gx + 8, 454);
     ctx.stroke();
   }
 
   // --- rocks at the waterline, where the ship must not go ---
   ctx.fillStyle = P.rock;
-  for (const [rx, ry, rw, rh] of [[60, 500, 70, 26], [420, 508, 56, 20], [1240, 496, 40, 30]]) {
+  for (const [rx, ry, rw, rh] of [[60, 448, 70, 22], [420, 454, 56, 18], [1240, 442, 40, 26]]) {
     ctx.beginPath();
     ctx.ellipse(rx, ry, rw, rh, 0, Math.PI, 0);
     ctx.fill();
@@ -119,8 +129,10 @@ export function paintBackground(ctx, state) {
 function paintShip(ctx, state) {
   const t = state.time;
   const bob = Math.sin(t / 800) * 2;
-  const x = state.shipSafe ? 150 : 205;
-  const y = 452 + bob;
+  // The ship sails where its hotspot is: mid-sea, right of centre,
+  // clear of the cottage and the tower.
+  const x = state.shipSafe ? 700 : 745;
+  const y = 414 + bob;
   ctx.save();
   ctx.translate(x, y);
   if (state.shipSafe) ctx.rotate(-0.06);
@@ -161,58 +173,59 @@ function paintShip(ctx, state) {
 }
 
 // The keeper's cottage: stone walls, a red roof, one lit window.
+// It stands on the cliff top, its base at the characters' ground.
 function paintCottage(ctx, state) {
   const P = PALETTE;
   ctx.fillStyle = P.cottageWall;
-  ctx.fillRect(60, 452, 210, 108);
+  ctx.fillRect(60, 388, 210, 104);
   // roof
   ctx.fillStyle = P.roof;
   ctx.beginPath();
-  ctx.moveTo(44, 456);
-  ctx.lineTo(165, 396);
-  ctx.lineTo(286, 456);
+  ctx.moveTo(44, 392);
+  ctx.lineTo(165, 332);
+  ctx.lineTo(286, 392);
   ctx.closePath();
   ctx.fill();
   // door
   ctx.fillStyle = '#4a2c1a';
-  ctx.fillRect(150, 500, 44, 60);
+  ctx.fillRect(150, 436, 44, 56);
   ctx.fillStyle = '#d8b25e';
   ctx.beginPath();
-  ctx.arc(186, 530, 3, 0, Math.PI * 2);
+  ctx.arc(186, 466, 3, 0, Math.PI * 2);
   ctx.fill();
   // window, warm when Bram's lantern is lit
   ctx.fillStyle = state.lanternLit ? '#ffd98a' : '#2c3550';
-  ctx.fillRect(88, 486, 36, 36);
+  ctx.fillRect(88, 422, 36, 36);
   ctx.strokeStyle = '#4a2c1a';
   ctx.lineWidth = 3;
-  ctx.strokeRect(88, 486, 36, 36);
+  ctx.strokeRect(88, 422, 36, 36);
   ctx.beginPath();
-  ctx.moveTo(106, 486);
-  ctx.lineTo(106, 522);
-  ctx.moveTo(88, 504);
-  ctx.lineTo(124, 504);
+  ctx.moveTo(106, 422);
+  ctx.lineTo(106, 458);
+  ctx.moveTo(88, 440);
+  ctx.lineTo(124, 440);
   ctx.stroke();
   // chimney with a thread of smoke
   ctx.fillStyle = '#6b5a4a';
-  ctx.fillRect(232, 404, 22, 44);
+  ctx.fillRect(232, 340, 22, 44);
   ctx.strokeStyle = 'rgba(220, 220, 220, 0.35)';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(243, 400);
-  ctx.quadraticCurveTo(250, 380, 244, 362);
+  ctx.moveTo(243, 336);
+  ctx.quadraticCurveTo(250, 316, 244, 298);
   ctx.stroke();
 }
 
 // The lighthouse: white tower, one red band, gallery and lantern room.
 function paintTower(ctx, state) {
   const P = PALETTE;
-  // tower body
+  // tower body, down to the cliff top
   ctx.fillStyle = P.tower;
   ctx.beginPath();
-  ctx.moveTo(1024, 560);
+  ctx.moveTo(1024, 540);
   ctx.lineTo(1040, 236);
   ctx.lineTo(1104, 236);
-  ctx.lineTo(1120, 560);
+  ctx.lineTo(1120, 540);
   ctx.closePath();
   ctx.fill();
   // red band
